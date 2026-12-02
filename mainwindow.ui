@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect><x>0</x><y>0</y><width>1320</width><height>900</height></rect>
+    </property>
+    <property name="minimumSize">
+      <size><width>1000</width><height>700</height></size>
+    </property>
+    <property name="windowTitle">
+      <string>Практика №6 — Вариант 3 — Защищённая НСУ MyProtocol</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="mainLayout" stretch="0,1">
+        <item>
+          <widget class="QLabel" name="labelTitle">
+            <property name="text">
+              <string>&lt;b&gt;Практика №6 · Вариант 3&lt;/b&gt; — Защищённая НСУ: модель состояний, валидация телеметрии, монитор связи, собственный протокол MyProtocol с CRC и подтверждениями</string>
+            </property>
+          </widget>
+        </item>
+        <item>
+          <widget class="QSplitter" name="splitter">
+            <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="childrenCollapsible">
+              <bool>false</bool>
+            </property>
+            <widget class="QScrollArea" name="scrollControls">
+              <property name="minimumSize">
+                <size><width>440</width><height>0</height></size>
+              </property>
+              <property name="horizontalScrollBarPolicy">
+                <enum>Qt::ScrollBarAlwaysOff</enum>
+              </property>
+              <property name="widgetResizable">
+                <bool>true</bool>
+              </property>
+              <widget class="QWidget" name="controlsPanel">
+                <layout class="QVBoxLayout" name="controlsLayout">
+                  <item>
+                    <widget class="QGroupBox" name="groupMode">
+                      <property name="title">
+                        <string>Режим полёта · модель состояний</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="groupModeLayout">
+                        <item>
+                          <widget class="QLabel" name="labelFlightMode">
+                            <property name="minimumSize">
+                              <size><width>0</width><height>46</height></size>
+                            </property>
+                            <property name="font">
+                              <font>
+                                <pointsize>16</pointsize>
+                                <bold>true</bold>
+                              </font>
+                            </property>
+                            <property name="styleSheet">
+                              <string>background-color: #7d8590; color: white; border-radius: 6px; padding: 6px;</string>
+                            </property>
+                            <property name="text">
+                              <string>Idle</string>
+                            </property>
+                            <property name="alignment">
+                              <set>Qt::AlignCenter</set>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="labelModeStatus">
+                            <property name="text">
+                              <string>Переходов ещё не было</string>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                            <property name="minimumSize">
+                              <size><width>0</width><height>36</height></size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="labelAllowedCommands">
+                            <property name="text">
+                              <string>Доступна только команда «Армировать»</string>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="groupLink">
+                      <property name="title">
+                        <string>Канал MyProtocol · UDP</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="groupLinkLayout">
+                        <item>
+                          <layout class="QGridLayout" name="gridLink">
+                            <property name="horizontalSpacing">
+                              <number>6</number>
+                            </property>
+                            <item row="0" column="0">
+                              <widget class="QLabel" name="gridLinkCaption0">
+                                <property name="text">
+                                  <string>Порт НСУ:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="0" column="1">
+                              <widget class="QSpinBox" name="spinListenPort">
+                                <property name="minimum">
+                                  <number>1024</number>
+                                </property>
+                                <property name="maximum">
+                                  <number>65535</number>
+                                </property>
+                                <property name="value">
+                                  <number>14540</number>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="0" column="2">
+                              <widget class="QLabel" name="gridLinkCaption1">
+                                <property name="text">
+                                  <string>Ответ на:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="0" column="3">
+                              <widget class="QLineEdit" name="lineReplyAddress">
+                                <property name="text">
+                                  <string>127.0.0.1</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="0">
+                              <widget class="QLabel" name="gridLinkCaption2">
+                                <property name="text">
+                                  <string>Адрес БПЛА:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="1">
+                              <widget class="QLineEdit" name="lineVehicleAddress">
+                                <property name="text">
+                                  <string>127.0.0.1</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="2">
+                              <widget class="QLabel" name="gridLinkCaption3">
+                                <property name="text">
+                                  <string>Порт БПЛА:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="3">
+                              <widget class="QSpinBox" name="spinVehiclePort">
+                                <property name="minimum">
+                                  <number>1024</number>
+                                </property>
+                                <property name="maximum">
+                                  <number>65535</number>
+                                </property>
+                                <property name="value">
+                                  <number>14551</number>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="linkButtons">
+                            <item>
+                              <widget class="QPushButton" name="btnStartLink">
+                                <property name="text">
+                                  <string>Открыть канал</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnStopLink">
+                                <property name="text">
+                                  <string>Закрыть канал</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="labelLinkState">
+                            <property name="font">
+                              <font>
+                                <pointsize>12</pointsize>
+                                <bold>true</bold>
+                              </font>
+                            </property>
+                            <property name="styleSheet">
+                              <string>background-color: #d43b3b; color: white; border-radius: 6px; padding: 6px;</string>
+                            </property>
+                            <property name="text">
+                              <string>Связь потеряна</string>
+                            </property>
+                            <property name="alignment">
+                              <set>Qt::AlignCenter</set>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QFormLayout" name="formLink">
+                            <item row="0" column="0">
+                              <widget class="QLabel" name="formLinkCaption0">
+                                <property name="text">
+                                  <string>Порт:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="0" column="1">
+                              <widget class="QLabel" name="labelPort">
+                                <property name="text">
+                                  <string>UDP-порт закрыт</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="0">
+                              <widget class="QLabel" name="formLinkCaption1">
+                                <property name="text">
+                                  <string>Регистрация:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="1">
+                              <widget class="QLabel" name="labelRegistration">
+                                <property name="text">
+                                  <string>Не отправлена</string>
+                                </property>
+                                <property name="wordWrap">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="2" column="0">
+                              <widget class="QLabel" name="formLinkCaption2">
+                                <property name="text">
+                                  <string>Качество:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="2" column="1">
+                              <widget class="QLabel" name="labelQuality">
+                                <property name="text">
+                                  <string>Принято: 0 | Потеряно: 0 | Ошибки CRC/формата: 0 | Отклонено валидатором: 0 | Игнорировано (карантин): 0</string>
+                                </property>
+                                <property name="wordWrap">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="3" column="0">
+                              <widget class="QLabel" name="formLinkCaption3">
+                                <property name="text">
+                                  <string>Последний пакет:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="3" column="1">
+                              <widget class="QLabel" name="labelLastPacket">
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="4" column="0">
+                              <widget class="QLabel" name="formLinkCaption4">
+                                <property name="text">
+                                  <string>Последняя ошибка:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="4" column="1">
+                              <widget class="QLabel" name="labelErrorStatus">
+                                <property name="text">
+                                  <string>Ошибок нет</string>
+                                </property>
+                                <property name="wordWrap">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="5" column="0">
+                              <widget class="QLabel" name="formLinkCaption5">
+                                <property name="text">
+                                  <string>Автономия борта:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="5" column="1">
+                              <widget class="QLabel" name="labelAutonomy">
+                                <property name="text">
+                                  <string>Не включён</string>
+                                </property>
+                                <property name="wordWrap">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="groupTelemetry">
+                      <property name="title">
+                        <string>Телеметрия после валидации</string>
+                      </property>
+                      <layout class="QGridLayout" name="gridTelemetry">
+                        <item row="0" column="0">
+                          <widget class="QLabel" name="gridTelemetryCaption0">
+                            <property name="text">
+                              <string>БПЛА:</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="0" column="1" rowspan="1" colspan="3">
+                          <widget class="QLabel" name="labelVehicle">
+                            <property name="text">
+                              <string>—</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="1" column="0">
+                          <widget class="QLabel" name="gridTelemetryCaption1">
+                            <property name="text">
+                              <string>Широта:</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="1" column="1">
+                          <widget class="QLabel" name="labelLatitude">
+                            <property name="text">
+                              <string>—</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="1" column="2">
+                          <widget class="QLabel" name="gridTelemetryCaption2">
+                            <property name="text">
+                              <string>Долгота:</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="1" column="3">
+                          <widget class="QLabel" name="labelLongitude">
+                            <property name="text">
+                              <string>—</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="2" column="0">
+                          <widget class="QLabel" name="gridTelemetryCaption3">
+                            <property name="text">
+                              <string>Высота:</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="2" column="1">
+                          <widget class="QLabel" name="labelAltitude">
+                            <property name="text">
+                              <string>—</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="2" column="2">
+                          <widget class="QLabel" name="gridTelemetryCaption4">
+                            <property name="text">
+                              <string>Скорость наб.:</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="2" column="3">
+                          <widget class="QLabel" name="labelClimbRate">
+                            <property name="text">
+                              <string>—</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="3" column="0">
+                          <widget class="QLabel" name="gridTelemetryCaption5">
+                            <property name="text">
+                              <string>Данные:</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item row="3" column="1" rowspan="1" colspan="3">
+                          <widget class="QLabel" name="labelDataTrust">
+                            <property name="text">
+                              <string>Нет данных</string>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="groupCommands">
+                      <property name="title">
+                        <string>Команды оператора</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="groupCommandsLayout">
+                        <item>
+                          <layout class="QFormLayout" name="formCommands">
+                            <item row="0" column="0">
+                              <widget class="QLabel" name="formCommandsCaption0">
+                                <property name="text">
+                                  <string>Высота взлёта:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="0" column="1">
+                              <widget class="QDoubleSpinBox" name="spinTakeoffAltitude">
+                                <property name="decimals">
+                                  <number>0</number>
+                                </property>
+                                <property name="minimum">
+                                  <double>10</double>
+                                </property>
+                                <property name="maximum">
+                                  <double>500</double>
+                                </property>
+                                <property name="singleStep">
+                                  <double>10</double>
+                                </property>
+                                <property name="value">
+                                  <double>50</double>
+                                </property>
+                                <property name="suffix">
+                                  <string> м</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="commandButtons">
+                            <item>
+                              <widget class="QPushButton" name="btnArm">
+                                <property name="text">
+                                  <string>Армировать</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnTakeoff">
+                                <property name="text">
+                                  <string>Взлёт</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnLand">
+                                <property name="text">
+                                  <string>Посадка</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnStop">
+                                <property name="text">
+                                  <string>Стоп</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="btnAutonomous">
+                            <property name="text">
+                              <string>Автономный режим (RTL при потере связи)</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="labelCommandStatus">
+                            <property name="text">
+                              <string>Статус: —</string>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                            <property name="minimumSize">
+                              <size><width>0</width><height>36</height></size>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="groupEmulator">
+                      <property name="title">
+                        <string>Эмулятор БПЛА · MyProtocol · 127.0.0.1</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="groupEmulatorLayout">
+                        <item>
+                          <layout class="QHBoxLayout" name="emulatorButtons">
+                            <item>
+                              <widget class="QLabel" name="emulatorPortCaption">
+                                <property name="text">
+                                  <string>UDP-порт БПЛА:</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QSpinBox" name="spinUavPort">
+                                <property name="minimum">
+                                  <number>1024</number>
+                                </property>
+                                <property name="maximum">
+                                  <number>65535</number>
+                                </property>
+                                <property name="value">
+                                  <number>14551</number>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnStartUav">
+                                <property name="text">
+                                  <string>Запустить эмулятор</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnDisconnectUav">
+                                <property name="text">
+                                  <string>Остановить</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <layout class="QGridLayout" name="faultGrid">
+                            <item row="0" column="0">
+                              <widget class="QPushButton" name="btnCorruptCoords">
+                                <property name="text">
+                                  <string>Испортить координаты</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="0" column="1">
+                              <widget class="QSpinBox" name="spinBadPackets">
+                                <property name="minimum">
+                                  <number>1</number>
+                                </property>
+                                <property name="maximum">
+                                  <number>10</number>
+                                </property>
+                                <property name="value">
+                                  <number>1</number>
+                                </property>
+                                <property name="prefix">
+                                  <string>пакетов: </string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="0">
+                              <widget class="QPushButton" name="btnAltitudeJump">
+                                <property name="text">
+                                  <string>Прыжок высоты</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="1" column="1">
+                              <widget class="QPushButton" name="btnCorruptPacket">
+                                <property name="text">
+                                  <string>Повредить пакет</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="2" column="0">
+                              <widget class="QPushButton" name="btnDropPackets">
+                                <property name="text">
+                                  <string>Пропустить 3 пакета</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="2" column="1">
+                              <widget class="QCheckBox" name="checkLinkBroken">
+                                <property name="text">
+                                  <string>Обрыв канала</string>
+                                </property>
+                                <property name="checked">
+                                  <bool>false</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="3" column="0">
+                              <widget class="QCheckBox" name="checkSensorFailure">
+                                <property name="text">
+                                  <string>Отказ сенсора</string>
+                                </property>
+                                <property name="checked">
+                                  <bool>false</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item row="3" column="1">
+                              <widget class="QComboBox" name="comboAckPolicy">
+                                <item>
+                                  <property name="text">
+                                    <string>ACK 100 % — отвечать всегда</string>
+                                  </property>
+                                </item>
+                                <item>
+                                  <property name="text">
+                                    <string>ACK 50 % — ненадёжный канал</string>
+                                  </property>
+                                </item>
+                                <item>
+                                  <property name="text">
+                                    <string>ACK 0 % — не отвечать</string>
+                                  </property>
+                                </item>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="labelUavStatus">
+                            <property name="text">
+                              <string>Эмулятор остановлен</string>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                            <property name="minimumSize">
+                              <size><width>0</width><height>36</height></size>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QCheckBox" name="checkSound">
+                      <property name="text">
+                        <string>Звук полёта и предупреждений</string>
+                      </property>
+                      <property name="checked">
+                        <bool>true</bool>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <spacer name="controlsSpacer">
+                      <property name="orientation">
+                        <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                        <size><width>20</width><height>10</height></size>
+                      </property>
+                    </spacer>
+                  </item>
+                </layout>
+              </widget>
+            </widget>
+            <widget class="QSplitter" name="rightSplitter">
+              <property name="orientation">
+                <enum>Qt::Vertical</enum>
+              </property>
+              <property name="childrenCollapsible">
+                <bool>false</bool>
+              </property>
+              <widget class="QTabWidget" name="viewTabs">
+                <property name="currentIndex">
+                  <number>0</number>
+                </property>
+                <widget class="QWidget" name="tabChart">
+                  <attribute name="title">
+                    <string>График высоты</string>
+                  </attribute>
+                  <layout class="QVBoxLayout" name="chartLayout">
+                    <item>
+                      <widget class="QChartView" name="chartView">
+                        <property name="minimumSize">
+                          <size><width>420</width><height>240</height></size>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+                <widget class="QWidget" name="tabTable">
+                  <attribute name="title">
+                    <string>Таблица телеметрии</string>
+                  </attribute>
+                  <layout class="QVBoxLayout" name="tableLayout">
+                    <item>
+                      <widget class="QTableWidget" name="tableTelemetry">
+                        <attribute name="verticalHeaderVisible">
+                          <bool>false</bool>
+                        </attribute>
+                        <property name="editTriggers">
+                          <set>QAbstractItemView::NoEditTriggers</set>
+                        </property>
+                        <property name="selectionBehavior">
+                          <enum>QAbstractItemView::SelectRows</enum>
+                        </property>
+                        <property name="columnCount">
+                          <number>7</number>
+                        </property>
+                        <column>
+                          <property name="text">
+                            <string>Время</string>
+                          </property>
+                        </column>
+                        <column>
+                          <property name="text">
+                            <string>System ID</string>
+                          </property>
+                        </column>
+                        <column>
+                          <property name="text">
+                            <string>Широта</string>
+                          </property>
+                        </column>
+                        <column>
+                          <property name="text">
+                            <string>Долгота</string>
+                          </property>
+                        </column>
+                        <column>
+                          <property name="text">
+                            <string>Высота, м</string>
+                          </property>
+                        </column>
+                        <column>
+                          <property name="text">
+                            <string>Скорость наб., м/с</string>
+                          </property>
+                        </column>
+                        <column>
+                          <property name="text">
+                            <string>Режим борта</string>
+                          </property>
+                        </column>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+                <widget class="QWidget" name="tab3d">
+                  <attribute name="title">
+                    <string>3D-полёт</string>
+                  </attribute>
+                  <layout class="QVBoxLayout" name="sceneTabLayout">
+                    <item>
+                      <widget class="QWidget" name="sceneHost" native="true">
+                        <layout class="QVBoxLayout" name="sceneLayout">
+                          <property name="leftMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                            <number>0</number>
+                          </property>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QHBoxLayout" name="cameraButtons">
+                        <item>
+                          <widget class="QPushButton" name="zoomInButton">
+                            <property name="text">
+                              <string>Приблизить</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="zoomOutButton">
+                            <property name="text">
+                              <string>Отдалить</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="focusButton">
+                            <property name="text">
+                              <string>К БПЛА</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="overviewButton">
+                            <property name="text">
+                              <string>Общий вид</string>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </widget>
+              <widget class="QWidget" name="logsPanel">
+                <layout class="QHBoxLayout" name="logsLayout" stretch="3,2">
+                  <property name="leftMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>0</number>
+                  </property>
+                  <item>
+                    <widget class="QGroupBox" name="groupEventLog">
+                      <property name="title">
+                        <string>Журнал событий: время · серьёзность · sysid · причина</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="groupEventLogLayout">
+                        <item>
+                          <widget class="QListWidget" name="listEventLog">
+                            <property name="horizontalScrollBarPolicy">
+                              <enum>Qt::ScrollBarAlwaysOff</enum>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="groupCommandLog">
+                      <property name="title">
+                        <string>Журнал команд и подтверждений</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="groupCommandLogLayout">
+                        <item>
+                          <widget class="QListWidget" name="listCommandLog">
+                            <property name="horizontalScrollBarPolicy">
+                              <enum>Qt::ScrollBarAlwaysOff</enum>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                </layout>
+              </widget>
+            </widget>
+          </widget>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QStatusBar" name="statusbar">
+    </widget>
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>QChartView</class>
+      <extends>QGraphicsView</extends>
+      <header>QtCharts/QChartView</header>
+    </customwidget>
+  </customwidgets>
+  <resources/>
+  <connections/>
+</ui>
